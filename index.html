@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="SUPIRAS BD — Smart Shopping, Better Living.">
+<title>SUPIRAS BD | Smart Shopping, Better Living</title>
+<style>
+:root{--ink:#202329;--muted:#69717d;--line:#e7e9ed;--paper:#f7f8fa;--white:#fff;--accent:#b9c5d4;--green:#16834a}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:Arial,"Noto Sans Bengali",sans-serif;color:var(--ink);background:var(--paper)}
+a{color:inherit;text-decoration:none}.wrap{width:min(1120px,92%);margin:auto}
+header{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:10}
+.nav{height:70px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.logo{font-weight:900;letter-spacing:1px;font-size:23px}.logo span{font-size:14px;background:#e9edf2;padding:5px 7px;border-radius:5px;margin-left:4px}
+.links{display:flex;gap:22px;color:#515966;font-size:14px}.cart{border:1px solid var(--line);border-radius:30px;padding:10px 15px;background:#fff;font-weight:700;cursor:pointer}
+.hero{padding:64px 0 50px;background:linear-gradient(120deg,#eef1f5,#fff 65%);border-bottom:1px solid var(--line)}
+.hero-grid{display:grid;grid-template-columns:1.2fr .8fr;align-items:center;gap:35px}
+.eyebrow{font-size:12px;letter-spacing:2px;font-weight:800;color:#647080}.hero h1{font-size:clamp(34px,5vw,58px);line-height:1.12;margin:14px 0}.hero p{color:var(--muted);line-height:1.8;max-width:560px}
+.btn{display:inline-block;border:0;border-radius:8px;padding:13px 20px;background:var(--ink);color:#fff;font-weight:700;cursor:pointer;margin-top:12px}
+.hero-art{min-height:250px;border-radius:22px;background:linear-gradient(145deg,#dfe4eb,#f9fafb);display:grid;place-items:center;font-size:90px;box-shadow:inset 0 0 0 1px #fff}
+section{padding:48px 0}.section-head{display:flex;align-items:end;justify-content:space-between;gap:15px;margin-bottom:22px}.section-head h2{font-size:27px;margin:0}.section-head p{margin:6px 0 0;color:var(--muted);font-size:14px}
+.categories{display:flex;gap:10px;flex-wrap:wrap}.chip{padding:9px 14px;border:1px solid var(--line);background:#fff;border-radius:30px;font-size:13px}
+.products{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.product{background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.product-art{height:175px;display:grid;place-items:center;background:#f0f2f5;font-size:60px}
+.product-info{padding:17px}.product-info h3{font-size:17px;margin:0 0 8px}.desc{font-size:13px;color:var(--muted);min-height:36px;line-height:1.5}
+.price{font-size:19px;font-weight:800;margin:13px 0}.old{font-size:13px;color:#9299a3;text-decoration:line-through;margin-left:7px;font-weight:400}
+.actions{display:flex;gap:8px}.actions button{flex:1;padding:10px;border-radius:7px;border:1px solid var(--ink);font-weight:700;cursor:pointer}.add{background:#fff;color:var(--ink)}.order{background:var(--ink);color:#fff}
+.info{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.info-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}.info-item{padding:20px;border:1px solid var(--line);border-radius:12px}.info-item b{display:block;margin-bottom:7px}.info-item span{font-size:13px;color:var(--muted);line-height:1.6}
+footer{padding:30px 0;background:#202329;color:#fff}.foot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}.foot small{color:#c3c8d0}
+.cart-panel{position:fixed;right:16px;bottom:16px;width:min(360px,calc(100% - 32px));background:#fff;border:1px solid var(--line);box-shadow:0 12px 40px #0002;border-radius:14px;padding:18px;z-index:20;display:none}
+.cart-panel.show{display:block}.cart-top{display:flex;justify-content:space-between;align-items:center}.cart-list{font-size:14px;max-height:180px;overflow:auto}.cart-row{display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid var(--line)}
+.cart-panel .btn{width:100%}.close{border:0;background:#eee;border-radius:20px;padding:6px 10px;cursor:pointer}
+@media(max-width:700px){.links{display:none}.hero{padding:42px 0}.hero-grid{grid-template-columns:1fr}.hero-art{min-height:170px;font-size:65px}.products{grid-template-columns:repeat(2,1fr);gap:10px}.product-art{height:130px}.product-info{padding:12px}.product-info h3{font-size:15px}.desc{font-size:12px}.actions{flex-direction:column}.info-grid{grid-template-columns:1fr}.section-head h2{font-size:23px}}
+@media(max-width:390px){.products{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header><div class="wrap nav">
+  <a class="logo" href="#">SUPIRAS <span>BD</span></a>
+  <nav class="links"><a href="#home">হোম</a><a href="#products">পণ্য</a><a href="#about">আমাদের সম্পর্কে</a><a href="#contact">যোগাযোগ</a></nav>
+  <button class="cart" onclick="toggleCart()">কার্ট (<span id="cartCount">0</span>)</button>
+</div></header>
+<main>
+<section class="hero" id="home"><div class="wrap hero-grid">
+  <div><div class="eyebrow">SMART SHOPPING • BETTER LIVING</div>
+    <h1>স্মার্ট পছন্দ,<br>সহজ কেনাকাটা।</h1>
+    <p>দৈনন্দিন জীবনের প্রয়োজনীয় বাছাই করা ইলেকট্রনিক্স ও গ্যাজেট পণ্য — সহজ অর্ডার, সারা বাংলাদেশে ডেলিভারি।</p>
+    <a class="btn" href="#products">পণ্য দেখুন</a>
+  </div>
+  <div class="hero-art" aria-label="Gadget illustration">⌚ 🎧 🔌</div>
+</div></section>
+<section class="wrap" id="products">
+  <div class="section-head"><div><h2>জনপ্রিয় পণ্য</h2><p>আপনার পছন্দের পণ্যটি বেছে নিন</p></div></div>
+  <div class="categories"><span class="chip">সব পণ্য</span><span class="chip">স্মার্ট গ্যাজেট</span><span class="chip">ইলেকট্রনিক্স</span><span class="chip">হোম অ্যাকসেসরিজ</span></div>
+  <div class="products" id="productGrid" style="margin-top:20px"></div>
+</section>
+<section class="info" id="about"><div class="wrap"><div class="section-head"><div><h2>কেন SUPIRAS BD?</h2><p>সহজ ও নির্ভরযোগ্য অনলাইন কেনাকাটার অভিজ্ঞতা</p></div></div>
+<div class="info-grid">
+ <div class="info-item"><b>✓ বাছাই করা পণ্য</b><span>দৈনন্দিন কাজে উপযোগী পণ্য বেছে নেওয়ার চেষ্টা করি।</span></div>
+ <div class="info-item"><b>✓ সহজ অর্ডার</b><span>ওয়েবসাইট থেকে পণ্য কার্টে যোগ করে WhatsApp-এ অর্ডার পাঠান।</span></div>
+ <div class="info-item"><b>✓ সারা বাংলাদেশে</b><span>ডেলিভারির সময় ও চার্জ অর্ডার নিশ্চিত করার আগে জেনে নিন।</span></div>
+</div></div></section>
+<section class="wrap" id="contact"><div class="section-head"><div><h2>যোগাযোগ</h2><p>পণ্য বা অর্ডার সম্পর্কে জানতে WhatsApp-এ যোগাযোগ করুন।</p></div></div><a class="btn" href="https://wa.me/8801346441302" target="_blank" rel="noopener">WhatsApp-এ যোগাযোগ</a></section>
+</main>
+<footer><div class="wrap foot"><div><b>SUPIRAS BD</b><br><small>Smart Shopping, Better Living.</small></div><small>© <span id="year"></span> SUPIRAS BD. All rights reserved.</small></div></footer>
+<div class="cart-panel" id="cartPanel"><div class="cart-top"><b>আপনার কার্ট</b><button class="close" onclick="toggleCart()">বন্ধ</button></div><div class="cart-list" id="cartList"></div><div id="cartTotal" style="font-weight:800;margin-top:12px"></div><button class="btn" onclick="checkout()">WhatsApp-এ অর্ডার করুন</button></div>
+<script>
+const WHATSAPP = "8801346441302";
+const products = [
+ {id:1,name:"স্মার্ট গ্যাজেট",desc:"আপনার পণ্যের নাম ও বিবরণ এখানে লিখুন।",price:0,old:0,emoji:"⌚"},
+ {id:2,name:"ইলেকট্রনিক্স পণ্য",desc:"পণ্যের বৈশিষ্ট্য ও প্রয়োজনীয় তথ্য যোগ করুন।",price:0,old:0,emoji:"🎧"},
+ {id:3,name:"হোম অ্যাকসেসরিজ",desc:"আপনার বিক্রির পণ্যের ছবি ও দাম বসান।",price:0,old:0,emoji:"🔌"}
+];
+let cart=[];
+const money=n=>"৳"+Number(n).toLocaleString("en-US");
+function render(){
+ document.getElementById("productGrid").innerHTML=products.map(p=>`
+ <article class="product"><div class="product-art">${p.emoji}</div><div class="product-info">
+ <h3>${p.name}</h3><div class="desc">${p.desc}</div><div class="price">${p.price?money(p.price):"দাম জানতে WhatsApp করুন"}</div>
+ <div class="actions"><button class="add" onclick="addToCart(${p.id})">কার্টে যোগ</button><button class="order" onclick="orderOne(${p.id})">অর্ডার</button></div>
+ </div></article>`).join("");
+ document.getElementById("cartCount").textContent=cart.reduce((a,x)=>a+x.qty,0);
+ document.getElementById("cartList").innerHTML=cart.length?cart.map(x=>`<div class="cart-row"><span>${x.name} × ${x.qty}</span><b>${x.price?money(x.price*x.qty):"দাম জানতে হবে"}</b></div>`).join(""):"কার্ট খালি।";
+ const total=cart.reduce((a,x)=>a+x.price*x.qty,0);
+ document.getElementById("cartTotal").textContent=total?"মোট: "+money(total):"";
+}
+function addToCart(id){let p=products.find(x=>x.id===id),x=cart.find(x=>x.id===id);if(x)x.qty++;else cart.push({...p,qty:1});render();document.getElementById("cartPanel").classList.add("show")}
+function toggleCart(){document.getElementById("cartPanel").classList.toggle("show")}
+function orderOne(id){let p=products.find(x=>x.id===id);let msg=`আসসালামু আলাইকুম, আমি ${p.name} অর্ডার করতে চাই। দাম ও ডেলিভারি বিস্তারিত জানাবেন।`;window.open(`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(msg)}`,"_blank")}
+function checkout(){if(!cart.length){alert("আপনার কার্ট খালি।");return}let lines=cart.map(x=>`${x.name} — পরিমাণ: ${x.qty} — ${x.price?money(x.price*x.qty):"দাম জানতে হবে"}`).join("\\n");let msg=`আসসালামু আলাইকুম, আমি SUPIRAS BD থেকে অর্ডার করতে চাই:\\n${lines}\\n\\nনাম:\\nমোবাইল:\\nজেলা ও ঠিকানা:`;window.open(`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(msg)}`,"_blank")}
+document.getElementById("year").textContent=new Date().getFullYear();render();
+</script>
+</body></html>
